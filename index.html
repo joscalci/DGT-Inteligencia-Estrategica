@@ -109,13 +109,13 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f4f8;color:#1a253
 /* ── GARTNER RADAR ── */
 #radar-canvas{display:block;margin:0 auto}
 .radar-wrap{position:relative;display:flex;gap:24px;align-items:flex-start}
-.radar-legend{flex-shrink:0;width:200px}
-.legend-item{display:flex;align-items:flex-start;gap:8px;padding:8px;border-radius:8px;cursor:pointer;transition:all .2s;margin-bottom:4px;border:1px solid transparent}
-.legend-item:hover{background:rgba(255,255,255,.04)}
-.legend-item.active-legend{background:rgba(26,74,138,.08);border-color:rgba(26,74,138,.2)}
-.legend-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:2px}
-.legend-name{font-size:11px;font-weight:600;color:var(--text)}
-.legend-desc{font-size:10px;color:var(--text2);margin-top:2px;line-height:1.4}
+.radar-legend{flex-shrink:0;width:230px;background:#ffffff;border:1px solid rgba(26,74,138,.1);border-radius:14px;padding:14px;box-shadow:0 4px 24px rgba(15,23,42,.06);max-height:340px;overflow-y:auto}
+.legend-item{display:flex;align-items:flex-start;gap:10px;padding:9px 8px;border-radius:10px;cursor:pointer;transition:all .25s cubic-bezier(.4,0,.2,1);margin-bottom:2px;border:1px solid transparent}
+.legend-item:hover{background:#f8fafc;transform:translateX(2px)}
+.legend-item.active-legend{background:rgba(26,74,138,.06);border-color:rgba(26,74,138,.15)}
+.legend-dot{width:13px;height:13px;border-radius:50%;flex-shrink:0;margin-top:2px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.legend-name{font-size:11.5px;font-weight:700;color:#1a2535}
+.legend-desc{font-size:10px;color:#64748b;margin-top:2px;line-height:1.4}
 
 /* ── ROADMAP ── */
 .roadmap-wrap{padding:8px 0}
@@ -224,7 +224,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f4f8;color:#1a253
   <div class="sb-item" onclick="showView('graph',null)"><span class="sb-icon">🕸</span>Ecosistema<span class="sb-count">9</span></div>
   <div class="sb-item" onclick="showView('radar',null)"><span class="sb-icon">🎯</span>Radar IA<span class="sb-count">8</span></div>
   <div class="sb-section">Exploración</div>
-  <div class="sb-item" onclick="showView('roadmap',null)"><span class="sb-icon">🗺</span>Roadmap 2025–30</div>
+  <div class="sb-item" onclick="showView('roadmap',null)"><span class="sb-icon">🗺</span>Roadmap 2026–30</div>
   <div class="sb-item" onclick="showView('explorer',null)"><span class="sb-icon">🔭</span>Oportunidades</div>
   <div class="sb-section">IA</div>
   <div class="sb-item" onclick="showView('copilot',null)"><span class="sb-icon">🤖</span>AI Copilot</div>
@@ -314,7 +314,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f4f8;color:#1a253
         <span style="font-size:10px;padding:4px 12px;border-radius:8px;background:rgba(239,68,68,.08);color:#dc2626;border:1px solid rgba(239,68,68,.2)">🔴 6 brechas identificadas</span>
         <span style="font-size:10px;padding:4px 12px;border-radius:8px;background:rgba(16,185,129,.08);color:#16a34a;border:1px solid rgba(16,185,129,.2)">✅ 4 datasets federados</span>
         <span style="font-size:10px;padding:4px 12px;border-radius:8px;background:rgba(26,74,138,.08);color:#1e5fa8;border:1px solid rgba(26,74,138,.2)">🤖 8 casos IA identificados</span>
-        <span style="font-size:10px;padding:4px 12px;border-radius:8px;background:rgba(0,212,255,.08);color:#00d4ff;border:1px solid rgba(0,212,255,.15)">📅 Horizonte 2025–2030</span>
+        <span style="font-size:10px;padding:4px 12px;border-radius:8px;background:rgba(0,212,255,.08);color:#00d4ff;border:1px solid rgba(0,212,255,.15)">📅 Horizonte 2026–2030</span>
       </div>
     </div>
   </div>
@@ -347,34 +347,52 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f4f8;color:#1a253
   <div style="margin-bottom:8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
     <div style="font-size:14px;font-weight:800;color:#1a4a8a">🕸 Ecosistema de Conocimiento</div>
     <div style="margin-left:auto;display:flex;gap:8px">
-      <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:8px;background:rgba(224,92,42,.1);color:#e05c2a;border:1px solid rgba(224,92,42,.25)">● Datasets</span>
-      <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:8px;background:rgba(249,115,22,.1);color:#c2410c;border:1px solid rgba(249,115,22,.25)">● Sectores</span>
-      <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:8px;background:rgba(26,74,138,.1);color:#1a4a8a;border:1px solid rgba(26,74,138,.25)">● Casos IA</span>
+      <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:8px;background:rgba(124,58,237,.1);color:#7c3aed;border:1px solid rgba(124,58,237,.25)">⬤ Datasets</span>
+      <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:8px;background:rgba(71,85,105,.1);color:#475569;border:1px solid rgba(71,85,105,.25)">⬤ Sectores</span>
+      <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:8px;background:rgba(37,99,235,.1);color:#2563eb;border:1px solid rgba(37,99,235,.25)">⬤ Casos IA</span>
     </div>
   </div>
   <div style="font-size:11px;color:#4a5568;line-height:1.5;margin-bottom:14px;max-width:760px">
-    Este grafo conecta los <strong style="color:#1a4a8a">4 datasets</strong> de la DGT con los <strong style="color:#c2410c">sectores</strong> que impactan y los <strong style="color:#1a4a8a">casos de uso de IA</strong> que habilitan. Una línea entre dos nodos significa que están relacionados — por ejemplo, MATRABA conecta con Economía, Empleo y Economía Circular porque su trazabilidad de altas/bajas habilita esos casos. <strong>Pasa el ratón o haz clic</strong> sobre cualquier nodo para resaltar solo sus conexiones directas.
+    Este grafo conecta los <strong style="color:#1a4a8a">4 datasets</strong> de la DGT con los <strong style="color:#475569">sectores</strong> que impactan y los <strong style="color:#2563eb">casos de uso de IA</strong> que habilitan. Una línea entre dos nodos significa que están relacionados — por ejemplo, MATRABA conecta con Economía, Empleo y Economía Circular porque su trazabilidad de altas/bajas habilita esos casos. <strong>Pasa el ratón o haz clic</strong> sobre cualquier nodo para resaltar solo sus conexiones directas y ver el detalle en el panel lateral.
   </div>
-  <canvas id="graph-canvas"></canvas>
-  <div id="graph-tooltip" class="graph-tooltip"></div>
+  <div style="display:flex;gap:16px;align-items:flex-start">
+    <div style="flex:1;min-width:0;position:relative">
+      <canvas id="graph-canvas"></canvas>
+      <div id="graph-tooltip" class="graph-tooltip"></div>
+    </div>
+    <div id="graph-side-panel" style="width:300px;flex-shrink:0;background:#ffffff;border:1px solid rgba(26,74,138,.1);border-radius:14px;padding:22px;box-shadow:0 4px 24px rgba(15,23,42,.06);min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center">
+      <div style="color:#94a3b8;font-size:12px;line-height:1.6">
+        <div style="font-size:28px;margin-bottom:10px;opacity:.5">🕸</div>
+        Selecciona un nodo del grafo<br>para ver su detalle completo aquí
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ── 3. RADAR ── -->
 <div id="view-radar" class="view">
   <div style="margin-bottom:16px">
     <div style="font-size:14px;font-weight:800;color:#1a4a8a;margin-bottom:4px">🎯 Radar de Oportunidades IA — Estilo Gartner</div>
-    <div style="font-size:11px;color:var(--text2)">Eje X: Madurez tecnológica · Eje Y: Impacto potencial · Tamaño: Urgencia</div>
+    <div style="font-size:11px;color:var(--text2)">Eje X: Madurez tecnológica · Eje Y: Impacto potencial · Tamaño: Urgencia · Haz clic en una burbuja para ver el detalle</div>
   </div>
   <div class="radar-wrap">
     <canvas id="radar-canvas" width="680" height="560"></canvas>
-    <div class="radar-legend" id="radar-legend"></div>
+    <div style="flex-shrink:0;width:230px;display:flex;flex-direction:column;gap:10px">
+      <div id="radar-detail-panel" style="background:#ffffff;border:1px solid rgba(26,74,138,.1);border-radius:14px;padding:18px;box-shadow:0 4px 24px rgba(15,23,42,.06);min-height:140px;display:flex;align-items:center;justify-content:center;text-align:center">
+        <div style="color:#94a3b8;font-size:11px;line-height:1.6">
+          <div style="font-size:22px;margin-bottom:6px;opacity:.5">🎯</div>
+          Clic en una burbuja<br>para ver su detalle
+        </div>
+      </div>
+      <div class="radar-legend" id="radar-legend"></div>
+    </div>
   </div>
 </div>
 
 <!-- ── 4. ROADMAP ── -->
 <div id="view-roadmap" class="view">
   <div style="margin-bottom:20px">
-    <div style="font-size:14px;font-weight:800;color:#1a4a8a;margin-bottom:4px">🗺 Roadmap 2025–2030 · Iniciativas futuras</div>
+    <div style="font-size:14px;font-weight:800;color:#1a4a8a;margin-bottom:4px">🗺 Roadmap 2026–2030 · Iniciativas futuras</div>
     <div style="font-size:11px;color:var(--text2)">Cada demanda detectada se convierte en una iniciativa. Clic para ver detalle.</div>
   </div>
   <div class="roadmap-wrap" id="roadmap-content"></div>
@@ -489,21 +507,21 @@ const DEMANDAS = [
 
 
 const ROADMAP = {
-  '2025':[
+  '2026':[
     {title:'Federación completa 4 datasets',sector:'Transporte · Seguridad',priority:'high',tags:['Completado','Federación','datos.gob.es']},
     {title:'API abierta siniestralidad',sector:'Seguridad · Ciencia y tecnología',priority:'high',tags:['API REST','Acceso abierto','Desarrolladores']},
-  ],
-  '2026':[
     {title:'Geolocalización accidentes',sector:'Seguridad · Urbanismo',priority:'high',tags:['Demanda activa','IGN/CNIG','GeoJSON']},
-    {title:'Distintivo ambiental API municipal',sector:'Medio Ambiente · Urbanismo',priority:'med',tags:['ZBE','Municipios','API']},
-    {title:'Puntos recarga eléctrica CSV',sector:'Energía · Transporte',priority:'med',tags:['Demanda 2021','EV','Transición']},
   ],
   '2027':[
+    {title:'Distintivo ambiental API municipal',sector:'Medio Ambiente · Urbanismo',priority:'med',tags:['ZBE','Municipios','API']},
+    {title:'Puntos recarga eléctrica CSV',sector:'Energía · Transporte',priority:'med',tags:['Demanda 2021','EV','Transición']},
     {title:'Flujos de tráfico tiempo real',sector:'Transporte · Tecnología',priority:'med',tags:['Sensores','RT','Smart City']},
+  ],
+  '2028':[
     {title:'Datos escasez conductores',sector:'Empleo · Transporte',priority:'low',tags:['IRU','Horizonte futuro','Formación']},
     {title:'Aparcamientos seguros TEN-T',sector:'Transporte · Urbanismo',priority:'low',tags:['Europa','IRU','Logística']},
   ],
-  '2028-2030':[
+  '2029-2030':[
     {title:'Gemelo Digital de la Red Vial',sector:'Infraestructuras · IA',priority:'low',tags:['Digital Twin','Planificación','IA']},
     {title:'Plataforma IA movilidad nacional',sector:'Transporte · Seguridad · IA',priority:'low',tags:['IA','Integración','Smart Mobility']},
     {title:'Datos sanciones anonimizados',sector:'Legislación · Seguridad',priority:'low',tags:['RGPD','Anonimización','Transparencia']},
@@ -580,6 +598,39 @@ function initExec(){
 // GRAPH
 // ══════════════════════════════════════════════
 let graphInited=false;
+// ── Panel lateral: contenido extendido por nodo (scope global del IIFE) ──
+const PANEL_INFO = {
+  sini: { desc:'Microdatos de accidentes con víctimas en vías urbanas e interurbanas de España (2024). Responsable: Observatorio Nacional de Seguridad Vial (ONSV).',
+    reuse:'Presente en 9 iniciativas Impulsa DATA · Impacto medio', sectores:['Seguridad','Transporte','Educación'],
+    beneficios:['Reducción de la siniestralidad mediante zonas de riesgo identificadas','Herramientas predictivas para colectivos vulnerables','Transparencia ciudadana sobre seguridad vial'],
+    ia:['Predicción Siniestralidad'], demandas:['Geolocalización de accidentes (datos.gob.es, 2025)','Road Safety Performance Index (ETSC)'],
+    futuro:'GeoJSON con coordenadas exactas · API en tiempo real' },
+  parque: { desc:'Vehículos activos a nivel estatal y provincial: matriculación, características técnicas, propulsión y eficiencia ambiental.', 
+    reuse:'Presente en 8 iniciativas Impulsa DATA · Impacto bajo', sectores:['Transporte','Economía','Energía'],
+    beneficios:['Planificación de la transición energética del parque','Dinamización del mercado de movilidad y seguros','Base para políticas de ZBE municipales'],
+    ia:['Smart Mobility','Transición Energética'], demandas:['Puntos de carga de vehículos eléctricos (2021)','Base de matrículas de empresas (2021)'],
+    futuro:'Segmentación por código postal · Actualización diaria' },
+  ambi: { desc:'Clasificación medioambiental diaria del parque de vehículos: matrícula y tipo de etiqueta (0 Emisiones, ECO, C, B, sin distintivo).',
+    reuse:'Presente en 7 iniciativas Impulsa DATA · Impacto bajo', sectores:['Medio Ambiente','Urbanismo','Energía'],
+    beneficios:['Políticas de Zonas de Bajas Emisiones basadas en datos reales','Movilidad sostenible y planificación urbana','Trazabilidad de la transición ecológica del parque'],
+    ia:['ZBE Dinámicas'], demandas:['Centros de tratamiento de vehículos / desguaces (2024)'],
+    futuro:'API municipal en tiempo real para gestión de accesos ZBE' },
+  matraba: { desc:'Serie de microdatos del Registro de Vehículos: altas, transferencias y bajas. Bastidor enmascarado desde feb-2025.',
+    reuse:'Presente en 6 iniciativas Impulsa DATA · Impacto bajo', sectores:['Economía','Legislación','Empleo'],
+    beneficios:['Trazabilidad completa del ciclo de vida del vehículo','Economía circular: del alta al achatarramiento','Detección de fraude en transferencias'],
+    ia:['Economía Circular','Detección de Fraude'], demandas:['Centros de tratamiento de vehículos / desguaces (2024)'],
+    futuro:'Graph ML para anomalías · Integración con desguaces autorizados' },
+};
+
+// ── Helper: aclarar un color hex un % dado (uso global para nodos del grafo y burbujas del radar) ──
+function lighten(hex, amt){
+  const c = hex.replace('#','');
+  const r = Math.min(255, parseInt(c.substr(0,2),16) + Math.round(255*amt));
+  const g = Math.min(255, parseInt(c.substr(2,2),16) + Math.round(255*amt));
+  const b = Math.min(255, parseInt(c.substr(4,2),16) + Math.round(255*amt));
+  return `rgb(${r},${g},${b})`;
+}
+
 function initGraph(){
   if(graphInited) return; graphInited=true;
   const canvas=document.getElementById('graph-canvas');
@@ -597,28 +648,35 @@ function initGraph(){
     'matraba': 'MATRABA series · ZIP/TXT. Altas, transferencias y bajas de vehículos desde 2014. Bastidor enmascarado desde feb-2025. Mensual y diario. Trazabilidad completa ciclo vida vehículo.'
   };
 
+  // ── Paleta de color por dominio (consistente en todo el dashboard) ──
+  const DOMAIN_COLOR = {
+    seguridad:'#dc2626', transporte:'#2563eb', economia:'#7c3aed',
+    medioambiente:'#16a34a', energia:'#ea580c', urbanismo:'#475569',
+    empleo:'#0891b2', educacion:'#0e7490', legislacion:'#6d28d9'
+  };
+
   const nodes=[
-    // ── Datasets - ANILLO CENTRAL, círculos grandes ──
-    {id:'sini',label:'Siniestralidad',sublabel:'SINI:000001',x:cx-150,y:cy-50,r:42,color:'#c2410c',type:'dataset',icon:'🚗',info:DS_INFO['sini']},
-    {id:'parque',label:'Parque',sublabel:'PARQUE:000001/2',x:cx+150,y:cy-50,r:38,color:'#1e40af',type:'dataset',icon:'🚙',info:DS_INFO['parque']},
-    {id:'ambi',label:'Ambiental',sublabel:'AMBI:000001',x:cx-150,y:cy+110,r:36,color:'#15803d',type:'dataset',icon:'🌿',info:DS_INFO['ambi']},
-    {id:'matraba',label:'MATRABA',sublabel:'Series',x:cx+150,y:cy+110,r:36,color:'#6d28d9',type:'dataset',icon:'📋',info:DS_INFO['matraba']},
-    // ── Sectores - ANILLO EXTERIOR ──
-    {id:'seg',label:'Seguridad',x:cx-330,y:cy-190,r:30,color:'#b91c1c',type:'sector',info:'7 demandas detectadas. Siniestralidad, accidentes, cámaras, ITV. Impacto MUY ALTO.'},
-    {id:'tra',label:'Transporte',x:cx,y:cy-260,r:32,color:'#b91c1c',type:'sector',info:'7 demandas. Movilidad, logística, flujos, vehículos autónomos. Impacto MUY ALTO.'},
-    {id:'urb',label:'Urbanismo',x:cx+340,y:cy-190,r:27,color:'#c2410c',type:'sector',info:'ZBE, acceso urbano, planificación territorial. Impacto ALTO.'},
-    {id:'eco',label:'Economía',x:cx+390,y:cy+50,r:27,color:'#c2410c',type:'sector',info:'Mercado vehículos, logística, costes transporte. Impacto ALTO.'},
-    {id:'med',label:'Medio\nAmbiente',x:cx+320,y:cy+230,r:27,color:'#15803d',type:'sector',info:'Emisiones, desguace, reciclaje vehicular. Impacto MEDIO.'},
-    {id:'emp',label:'Empleo',x:cx-410,y:cy+30,r:26,color:'#4338ca',type:'sector',info:'Escasez conductores profesionales. Horizonte 2027+.'},
-    {id:'ene',label:'Energía',x:cx-350,y:cy+170,r:26,color:'#4338ca',type:'sector',info:'Recarga EV, transición energética, consumos. Impacto emergente.'},
-    {id:'edu',label:'Educación',x:cx-230,y:cy+290,r:25,color:'#0e7490',type:'sector',info:'Sensibilización vial, reeducación, homologación. Impacto MEDIO.'},
-    {id:'leg',label:'Legislación',x:cx+140,y:cy+300,r:25,color:'#6d28d9',type:'sector',info:'Sanciones, puntos carnet, expedientes administrativos.'},
-    // ── Casos IA - ANILLO MEDIO ──
-    {id:'ia1',label:'Predicción\nSiniestralidad',x:cx-70,y:cy-160,r:34,color:'#0c4a8a',type:'ia',info:'ML predictivo sobre SINI:000001. Mapas de riesgo, zonas peligrosas, predicción por hora/clima.'},
-    {id:'ia2',label:'Smart\nMobility',x:cx+70,y:cy-160,r:32,color:'#0c4a8a',type:'ia',info:'Optimización de rutas con flujos RT. Gestión inteligente de congestión. Logística autónoma.'},
-    {id:'ia3',label:'Economía\nCircular',x:cx,y:cy+190,r:32,color:'#0c4a8a',type:'ia',info:'MATRABA trazabilidad total. Graph ML para fraude. Predicción ciclo vida vehículo.'},
-    {id:'ia4',label:'ZBE\nDinámicas',x:cx-95,y:cy+55,r:28,color:'#0c4a8a',type:'ia',info:'AMBI:000001 diario → APIs para municipios. Restricciones de acceso en tiempo real.'},
-    {id:'ia5',label:'Transición\nEnergética',x:cx+95,y:cy+55,r:28,color:'#0c4a8a',type:'ia',info:'PARQUE + MATRABA → forecasting adopción EV por provincia. Planificación puntos recarga.'},
+    // ── NIVEL 1 · DATASETS — los más grandes, ancla del grafo ──
+    {id:'sini',label:'Siniestralidad',sublabel:'SINI:000001',x:cx-160,y:cy-40,r:50,color:DOMAIN_COLOR.seguridad,type:'dataset',icon:'🚗',info:DS_INFO['sini']},
+    {id:'parque',label:'Parque',sublabel:'PARQUE:000001/2',x:cx+160,y:cy-40,r:46,color:DOMAIN_COLOR.transporte,type:'dataset',icon:'🚙',info:DS_INFO['parque']},
+    {id:'ambi',label:'Ambiental',sublabel:'AMBI:000001',x:cx-160,y:cy+130,r:44,color:DOMAIN_COLOR.medioambiente,type:'dataset',icon:'🌿',info:DS_INFO['ambi']},
+    {id:'matraba',label:'MATRABA',sublabel:'Series',x:cx+160,y:cy+130,r:44,color:DOMAIN_COLOR.economia,type:'dataset',icon:'📋',info:DS_INFO['matraba']},
+    // ── NIVEL 3 · SECTORES — los más pequeños, periferia ──
+    {id:'seg',label:'Seguridad',x:cx-340,y:cy-210,r:20,color:DOMAIN_COLOR.seguridad,type:'sector',info:'7 demandas detectadas. Siniestralidad, accidentes, cámaras, ITV. Impacto MUY ALTO.'},
+    {id:'tra',label:'Transporte',x:cx,y:cy-280,r:21,color:DOMAIN_COLOR.transporte,type:'sector',info:'7 demandas. Movilidad, logística, flujos, vehículos autónomos. Impacto MUY ALTO.'},
+    {id:'urb',label:'Urbanismo',x:cx+350,y:cy-210,r:18,color:DOMAIN_COLOR.urbanismo,type:'sector',info:'ZBE, acceso urbano, planificación territorial. Impacto ALTO.'},
+    {id:'eco',label:'Economía',x:cx+410,y:cy+45,r:18,color:DOMAIN_COLOR.economia,type:'sector',info:'Mercado vehículos, logística, costes transporte. Impacto ALTO.'},
+    {id:'med',label:'Medio\nAmbiente',x:cx+330,y:cy+250,r:18,color:DOMAIN_COLOR.medioambiente,type:'sector',info:'Emisiones, desguace, reciclaje vehicular. Impacto MEDIO.'},
+    {id:'emp',label:'Empleo',x:cx-430,y:cy+25,r:17,color:DOMAIN_COLOR.empleo,type:'sector',info:'Escasez conductores profesionales. Horizonte 2027+.'},
+    {id:'ene',label:'Energía',x:cx-365,y:cy+180,r:17,color:DOMAIN_COLOR.energia,type:'sector',info:'Recarga EV, transición energética, consumos. Impacto emergente.'},
+    {id:'edu',label:'Educación',x:cx-240,y:cy+305,r:16,color:DOMAIN_COLOR.educacion,type:'sector',info:'Sensibilización vial, reeducación, homologación. Impacto MEDIO.'},
+    {id:'leg',label:'Legislación',x:cx+150,y:cy+320,r:16,color:DOMAIN_COLOR.legislacion,type:'sector',info:'Sanciones, puntos carnet, expedientes administrativos.'},
+    // ── NIVEL 2 · CASOS IA — medianos, heredan el color del dominio principal ──
+    {id:'ia1',label:'Predicción\nSiniestralidad',x:cx-75,y:cy-170,r:32,color:DOMAIN_COLOR.seguridad,type:'ia',info:'ML predictivo sobre SINI:000001. Mapas de riesgo, zonas peligrosas, predicción por hora/clima.'},
+    {id:'ia2',label:'Smart\nMobility',x:cx+75,y:cy-170,r:30,color:DOMAIN_COLOR.transporte,type:'ia',info:'Optimización de rutas con flujos RT. Gestión inteligente de congestión. Logística autónoma.'},
+    {id:'ia3',label:'Economía\nCircular',x:cx,y:cy+200,r:30,color:DOMAIN_COLOR.economia,type:'ia',info:'MATRABA trazabilidad total. Graph ML para fraude. Predicción ciclo vida vehículo.'},
+    {id:'ia4',label:'ZBE\nDinámicas',x:cx-100,y:cy+60,r:27,color:DOMAIN_COLOR.medioambiente,type:'ia',info:'AMBI:000001 diario → APIs para municipios. Restricciones de acceso en tiempo real.'},
+    {id:'ia5',label:'Transición\nEnergética',x:cx+100,y:cy+60,r:27,color:DOMAIN_COLOR.energia,type:'ia',info:'PARQUE + MATRABA → forecasting adopción EV por provincia. Planificación puntos recarga.'},
   ];
 
   const edges=[
@@ -648,11 +706,11 @@ function initGraph(){
   function draw(){
     ctx.clearRect(0,0,W,H);
 
-    // Background grid
-    ctx.strokeStyle='rgba(26,74,138,.04)';
+    // Background grid - muy sutil, casi imperceptible
+    ctx.strokeStyle='rgba(26,74,138,.025)';
     ctx.lineWidth=1;
-    for(let x=0;x<W;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
-    for(let y=0;y<H;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    for(let x=0;x<W;x+=60){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=60){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
 
     const activeNode=selectedNode||hoveredNode;
     const connected=activeNode?getConnected(activeNode.id):null;
@@ -666,50 +724,78 @@ function initGraph(){
       ctx.beginPath();
       ctx.moveTo(na.x,na.y);
       ctx.lineTo(nb.x,nb.y);
-      ctx.strokeStyle=active?'rgba(26,74,138,.5)':'rgba(26,74,138,.12)';
-      ctx.lineWidth=active?1.5:.5;
-      ctx.stroke();
+      if(active && activeNode){
+        // Active connection: subtle glow in the dataset/domain color
+        ctx.save();
+        ctx.shadowColor=(na.type==='dataset'?na.color:nb.color)+'80';
+        ctx.shadowBlur=6;
+        ctx.strokeStyle=(na.type==='dataset'?na.color:nb.color)+'90';
+        ctx.lineWidth=2;
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        ctx.strokeStyle=active?'rgba(100,116,139,.35)':'rgba(100,116,139,.10)';
+        ctx.lineWidth=active?1.2:.75;
+        ctx.stroke();
+      }
     });
 
     // Nodes
     nodes.forEach(n=>{
       const isActive=!activeNode||n===activeNode||(connected&&connected.has(n.id));
-      const alpha=isActive?1:.35;
-      const scale=n===hoveredNode?1.12:1;
+      const alpha=isActive?1:.32;
+      const targetScale=n===hoveredNode?1.1:(n===selectedNode?1.05:1);
+      n._scale = n._scale===undefined ? 1 : n._scale + (targetScale-n._scale)*0.22;
 
       ctx.save();
       ctx.globalAlpha=alpha;
       ctx.translate(n.x,n.y);
-      ctx.scale(scale,scale);
+      ctx.scale(n._scale,n._scale);
 
-      // Glow for active dataset nodes
+      // Soft ambient shadow beneath every node (modern Fluent-style elevation)
+      if(isActive){
+        ctx.save();
+        ctx.shadowColor='rgba(15,23,42,.18)';
+        ctx.shadowBlur=n===hoveredNode?22:14;
+        ctx.shadowOffsetY=n===hoveredNode?8:5;
+        ctx.beginPath();ctx.arc(0,0,n.r,0,Math.PI*2);
+        ctx.fillStyle=n.color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Wide soft glow halo for active dataset nodes (level 1)
       if(isActive&&n.type==='dataset'){
-        const grd=ctx.createRadialGradient(0,0,0,0,0,n.r*2.2);
-        grd.addColorStop(0,n.color+'40');
+        const grd=ctx.createRadialGradient(0,0,n.r*0.6,0,0,n.r*2.1);
+        grd.addColorStop(0,n.color+'2a');
         grd.addColorStop(1,'transparent');
-        ctx.beginPath();ctx.arc(0,0,n.r*2.2,0,Math.PI*2);
+        ctx.beginPath();ctx.arc(0,0,n.r*2.1,0,Math.PI*2);
         ctx.fillStyle=grd;ctx.fill();
       }
 
-      // Circle - SOLID fill, not transparent, for guaranteed contrast
+      // Circle body - subtle radial gradient for depth (light Fabric-style sheen)
+      const bodyGrad=ctx.createRadialGradient(-n.r*0.3,-n.r*0.35,n.r*0.1,0,0,n.r*1.05);
+      bodyGrad.addColorStop(0, lighten(n.color, .16));
+      bodyGrad.addColorStop(1, n.color);
       ctx.beginPath();ctx.arc(0,0,n.r,0,Math.PI*2);
-      ctx.fillStyle=n.color;
+      ctx.fillStyle=bodyGrad;
+      ctx.fill();
       ctx.strokeStyle='#ffffff';
-      ctx.lineWidth=n===selectedNode?3:2;
-      ctx.fill();ctx.stroke();
+      ctx.lineWidth=n===selectedNode?3.5:2.5;
+      ctx.stroke();
 
       // White text label INSIDE the solid circle - always readable
-      ctx.font=`bold ${Math.max(10,n.r*.32)}px 'Segoe UI'`;
       ctx.fillStyle='#ffffff';
       ctx.textAlign='center';ctx.textBaseline='middle';
       if(n.icon){
-        ctx.font=`${n.r*.85}px serif`;
-        ctx.fillText(n.icon,0,-n.r*0.15);
-        ctx.font=`bold ${Math.max(9,n.r*.24)}px 'Segoe UI'`;
-        ctx.fillText(n.label,0,n.r*0.5);
+        ctx.font=`${n.r*.78}px serif`;
+        ctx.fillText(n.icon,0,-n.r*0.18);
+        ctx.font=`700 ${Math.max(10,n.r*.22)}px 'Segoe UI'`;
+        ctx.fillText(n.label,0,n.r*0.52);
       } else {
+        ctx.font=`700 ${Math.max(10,n.r*.34)}px 'Segoe UI'`;
         const lines=n.label.split('\n');
-        const lineH=Math.max(11,n.r*.3);
+        const lineH=Math.max(12,n.r*.32);
         lines.forEach((l,i)=>ctx.fillText(l,0,(i-(lines.length-1)/2)*lineH));
       }
 
@@ -718,17 +804,23 @@ function initGraph(){
         ctx.restore();ctx.save();
         ctx.globalAlpha=alpha;
         ctx.translate(n.x,n.y);
-        const chipW=ctx.measureText(n.sublabel).width;
+        ctx.scale(n._scale,n._scale);
         ctx.font='600 10px Segoe UI';
         const tw=ctx.measureText(n.sublabel).width;
-        ctx.fillStyle='rgba(255,255,255,.92)';
+        ctx.save();
+        ctx.shadowColor='rgba(15,23,42,.12)';ctx.shadowBlur=8;ctx.shadowOffsetY=2;
+        ctx.fillStyle='rgba(255,255,255,.96)';
         ctx.beginPath();
-        ctx.roundRect ? ctx.roundRect(-tw/2-7,n.r+8,tw+14,18,9) : ctx.rect(-tw/2-7,n.r+8,tw+14,18);
+        ctx.roundRect ? ctx.roundRect(-tw/2-8,n.r+10,tw+16,20,10) : ctx.rect(-tw/2-8,n.r+10,tw+16,20);
         ctx.fill();
-        ctx.strokeStyle=n.color;ctx.lineWidth=1;ctx.stroke();
+        ctx.restore();
+        ctx.strokeStyle=n.color+'55';ctx.lineWidth=1;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(-tw/2-8,n.r+10,tw+16,20,10) : ctx.rect(-tw/2-8,n.r+10,tw+16,20);
+        ctx.stroke();
         ctx.fillStyle=n.color;
         ctx.textAlign='center';ctx.textBaseline='middle';
-        ctx.fillText(n.sublabel,0,n.r+17);
+        ctx.fillText(n.sublabel,0,n.r+20);
       }
 
       ctx.restore();
@@ -770,21 +862,109 @@ function initGraph(){
   canvas.addEventListener('click',e=>{
     const n=getNode(e);
     selectedNode=selectedNode===n?null:n;
+    renderSidePanel(selectedNode);
   });
+}
+
+// ── Renderiza el panel lateral derecho del Ecosistema ──
+function renderSidePanel(n){
+  const panel = document.getElementById('graph-side-panel');
+  if(!panel) return;
+  if(!n){
+    panel.style.display='flex';
+    panel.innerHTML = `<div style="color:#94a3b8;font-size:12px;line-height:1.6">
+      <div style="font-size:28px;margin-bottom:10px;opacity:.5">🕸</div>
+      Selecciona un nodo del grafo<br>para ver su detalle completo aquí
+    </div>`;
+    return;
+  }
+  panel.style.display='block';
+  const typeLabel = n.type==='dataset'?'Dataset Impulsa DATA':n.type==='sector'?'Sector impactado':'Caso de uso IA';
+  const info = n.id && PANEL_INFO[n.id];
+
+  let html = `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+      <div style="width:38px;height:38px;border-radius:10px;background:${n.color};display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 4px 10px ${n.color}40">${n.icon||'●'}</div>
+      <div>
+        <div style="font-size:9px;font-weight:700;color:${n.color};text-transform:uppercase;letter-spacing:.05em">${typeLabel}</div>
+        <div style="font-size:14px;font-weight:800;color:#1a2535">${n.label.replace('\n',' ')}</div>
+      </div>
+    </div>`;
+
+  if(info){
+    html += `
+    <div style="font-size:11px;color:#4a5568;line-height:1.55;margin:14px 0;padding-bottom:14px;border-bottom:1px solid #f1f5f9">${info.desc}</div>
+    <div style="margin-bottom:14px">
+      <div style="font-size:9px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px">📈 Reutilización</div>
+      <div style="font-size:11px;font-weight:600;color:#1a4a8a">${info.reuse}</div>
+    </div>
+    <div style="margin-bottom:14px">
+      <div style="font-size:9px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">🏭 Sectores</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">${info.sectores.map(s=>`<span style="font-size:10px;font-weight:600;padding:3px 9px;border-radius:8px;background:#f1f5f9;color:#475569">${s}</span>`).join('')}</div>
+    </div>
+    <div style="margin-bottom:14px">
+      <div style="font-size:9px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">💡 Beneficios</div>
+      ${info.beneficios.map(b=>`<div style="font-size:11px;color:#374151;line-height:1.5;margin-bottom:4px;padding-left:14px;position:relative"><span style="position:absolute;left:0;color:${n.color}">•</span>${b}</div>`).join('')}
+    </div>
+    <div style="margin-bottom:14px">
+      <div style="font-size:9px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">🤖 Casos IA relacionados</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">${info.ia.map(s=>`<span style="font-size:10px;font-weight:600;padding:3px 9px;border-radius:8px;background:rgba(37,99,235,.08);color:#2563eb;border:1px solid rgba(37,99,235,.2)">${s}</span>`).join('')}</div>
+    </div>
+    <div style="margin-bottom:14px">
+      <div style="font-size:9px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">📋 Demandas relacionadas</div>
+      ${info.demandas.map(d=>`<div style="font-size:10.5px;color:#4a5568;line-height:1.5;margin-bottom:3px">— ${d}</div>`).join('')}
+    </div>
+    <div style="padding:10px 12px;background:rgba(124,58,237,.06);border-left:3px solid #7c3aed;border-radius:0 8px 8px 0">
+      <div style="font-size:9px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">🚀 Formatos futuros</div>
+      <div style="font-size:10.5px;color:#374151;line-height:1.5">${info.futuro}</div>
+    </div>`;
+  } else if(n.info){
+    html += `<div style="font-size:11px;color:#4a5568;line-height:1.6;margin-top:14px">${n.info}</div>`;
+  }
+
+  panel.innerHTML = html;
+  panel.style.textAlign='left';
+  panel.style.alignItems='stretch';
+  panel.style.justifyContent='flex-start';
+  panel.style.display='block';
 }
 
 // ══════════════════════════════════════════════
 // GARTNER RADAR
 // ══════════════════════════════════════════════
 const BUBBLES=[
-  {label:'Geolocalización\naccidentes',x:.75,y:.85,r:34,color:'#b91c1c',desc:'Demanda activa. Alta madurez tecnológica.'},
-  {label:'Smart\nMobility',x:.65,y:.68,r:32,color:'#c2410c',desc:'Flujos de tráfico. Impacto alto en logística.'},
-  {label:'ITV\nInteligente',x:.55,y:.58,r:29,color:'#b45309',desc:'Reconocimiento matricula. Computer Vision.'},
-  {label:'Predicción\nEnergética',x:.42,y:.76,r:29,color:'#15803d',desc:'Parque vehículos + recarga EV.'},
-  {label:'Gemelo\nDigital',x:.18,y:.80,r:27,color:'#6d28d9',desc:'Red vial completa. Horizonte 2028+.'},
-  {label:'Economía\nCircular',x:.72,y:.42,r:28,color:'#4338ca',desc:'MATRABA trazabilidad. Medio plazo.'},
-  {label:'Detección\nFraude',x:.48,y:.36,r:26,color:'#7e22ce',desc:'MATRABA anomalías. Graph ML.'},
-  {label:'ZBE\nDinámicas',x:.82,y:.32,r:27,color:'#1d4ed8',desc:'Distintivo ambiental + municipios.'},
+  {id:'geo',label:'Geolocalización\naccidentes',x:.75,y:.85,r:34,color:'#dc2626',desc:'Demanda activa. Alta madurez tecnológica.',
+    full:'Modelos predictivos de siniestralidad y mapas de riesgo en tiempo real para apps de seguridad vial.',
+    dataset:'🚗 Siniestralidad',sectores:['Seguridad','Transporte'],beneficios:['Reducción de accidentes en zonas de riesgo','Apps ciudadanas de seguridad vial'],
+    tecnica:'Machine Learning predictivo + geolocalización',horizonte:'2026 · Listo para implementar'},
+  {id:'mobility',label:'Smart\nMobility',x:.65,y:.68,r:32,color:'#2563eb',desc:'Flujos de tráfico. Impacto alto en logística.',
+    full:'Optimización de rutas y gestión inteligente de congestión usando flujos de tráfico en tiempo real.',
+    dataset:'🚗 Siniestralidad · 🚙 Parque',sectores:['Transporte','Economía'],beneficios:['Reducción de costes logísticos','Menor congestión urbana'],
+    tecnica:'Reinforcement Learning para gestión de tráfico',horizonte:'2026–2027 · Madurez media'},
+  {id:'itv',label:'ITV\nInteligente',x:.55,y:.58,r:29,color:'#475569',desc:'Reconocimiento matricula. Computer Vision.',
+    full:'Detección automática de vehículos con ITV caducada usando cámaras ya existentes (ej. M30).',
+    dataset:'🌿 Ambiental · 🚙 Parque',sectores:['Seguridad','Transporte'],beneficios:['Más vehículos en regla circulando','Menor coste de inspección manual'],
+    tecnica:'Computer Vision + OCR en tiempo real',horizonte:'2026 · Demanda activa (AEMA-ITV)'},
+  {id:'energy',label:'Predicción\nEnergética',x:.42,y:.76,r:29,color:'#ea580c',desc:'Parque vehículos + recarga EV.',
+    full:'Planificación de puntos de recarga eléctrica basada en datos del parque de vehículos.',
+    dataset:'🚙 Parque · 📋 MATRABA',sectores:['Energía','Transporte'],beneficios:['Mejor planificación de infraestructura EV','Apoyo a la transición energética'],
+    tecnica:'Forecasting con series temporales',horizonte:'2026 · Demanda activa desde 2021'},
+  {id:'twin',label:'Gemelo\nDigital',x:.18,y:.80,r:27,color:'#7c3aed',desc:'Red vial completa. Horizonte 2028+.',
+    full:'Réplica digital completa de la red vial española para simulación y planificación estratégica.',
+    dataset:'Los 4 datasets combinados',sectores:['Transporte','Urbanismo'],beneficios:['Simulación de escenarios antes de invertir','Planificación de infraestructura a largo plazo'],
+    tecnica:'Digital Twin + simulación multiagente',horizonte:'2028+ · Apuesta a largo plazo'},
+  {id:'circular',label:'Economía\nCircular',x:.72,y:.42,r:28,color:'#16a34a',desc:'MATRABA trazabilidad. Medio plazo.',
+    full:'Trazabilidad completa del ciclo de vida del vehículo desde el alta hasta el achatarramiento.',
+    dataset:'📋 MATRABA',sectores:['Economía','Medio Ambiente'],beneficios:['Mejor control del reciclaje vehicular','Cumplimiento de objetivos de economía circular'],
+    tecnica:'Graph Analytics para detección de anomalías',horizonte:'2026–2027 · Medio plazo'},
+  {id:'fraud',label:'Detección\nFraude',x:.48,y:.36,r:26,color:'#0891b2',desc:'MATRABA anomalías. Graph ML.',
+    full:'Identificación de anomalías en transferencias y bajas de vehículos mediante análisis de grafos.',
+    dataset:'📋 MATRABA',sectores:['Legislación','Economía'],beneficios:['Menos fraude en compraventa de vehículos','Mayor confianza en el mercado de segunda mano'],
+    tecnica:'Anomaly Detection con Graph ML',horizonte:'2027 · Madurez en desarrollo'},
+  {id:'zbe',label:'ZBE\nDinámicas',x:.82,y:.32,r:27,color:'#15803d',desc:'Distintivo ambiental + municipios.',
+    full:'APIs para que municipios gestionen Zonas de Bajas Emisiones en tiempo real.',
+    dataset:'🌿 Distintivo ambiental',sectores:['Medio Ambiente','Urbanismo'],beneficios:['Gestión municipal más ágil de ZBE','Mejor calidad del aire en ciudades'],
+    tecnica:'Clasificación automática por etiqueta',horizonte:'2026 · Lista para integrarse'},
 ];
 
 let radarInited=false;
@@ -793,64 +973,84 @@ function initRadar(){
   const canvas=document.getElementById('radar-canvas');
   const ctx=canvas.getContext('2d');
   const W=canvas.width, H=canvas.height;
-  let hover=null;
+  let hover=null, selected=null;
 
-  // Legend
+  // Legend - modernized with icon + color + title + description
   const leg=document.getElementById('radar-legend');
   leg.innerHTML=BUBBLES.map((b,i)=>`
-    <div class="legend-item" id="li-${i}" onclick="highlightBubble(${i})">
+    <div class="legend-item" id="li-${i}" onclick="window.DS_selectBubble ? window.DS_selectBubble(${i}) : null">
       <div class="legend-dot" style="background:${b.color}"></div>
       <div><div class="legend-name">${b.label.replace('\n',' ')}</div><div class="legend-desc">${b.desc}</div></div>
     </div>`).join('');
 
   function draw(hoverIdx=null){
     ctx.clearRect(0,0,W,H);
-    // Grid
-    const pad=40;
-    ctx.strokeStyle='rgba(26,74,138,.10)';ctx.lineWidth=1;
+    // Grid - muy sutil
+    const pad=44;
     for(let i=1;i<=4;i++){
-      ctx.strokeStyle=`rgba(26,74,138,${.05+i*.02})`;
+      ctx.strokeStyle=`rgba(26,74,138,${.025+i*.012})`;ctx.lineWidth=1;
       ctx.strokeRect(pad+((W-pad*2)/4)*(4-i)/2,pad+((H-pad*2)/4)*(4-i)/2,((W-pad*2)/4)*i*2,((H-pad*2)/4)*i*2);
     }
     // Axes
-    ctx.strokeStyle='rgba(26,74,138,.25)';ctx.lineWidth=1.5;
+    ctx.strokeStyle='rgba(26,74,138,.18)';ctx.lineWidth=1.5;
     ctx.beginPath();ctx.moveTo(pad,H/2);ctx.lineTo(W-pad,H/2);ctx.stroke();
     ctx.beginPath();ctx.moveTo(W/2,pad);ctx.lineTo(W/2,H-pad);ctx.stroke();
-    // Labels - solid background chips for clear readability
-    ctx.font='bold 11px Segoe UI';
+    // Axis label chips - well integrated with soft shadow
+    ctx.font='700 11px Segoe UI';
     function axisLabel(text, x, y, align){
       ctx.textAlign=align;
       const tw=ctx.measureText(text).width;
-      const padX=8, padY=4;
+      const padX=9, h=20;
       const boxX = align==='center'? x-tw/2-padX : align==='right'? x-tw-padX : x-padX;
-      ctx.fillStyle='rgba(255,255,255,.9)';
-      ctx.fillRect(boxX, y-11, tw+padX*2, 18);
+      ctx.save();
+      ctx.shadowColor='rgba(15,23,42,.10)';ctx.shadowBlur=6;ctx.shadowOffsetY=2;
+      ctx.fillStyle='#ffffff';
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(boxX, y-h/2, tw+padX*2, h, 10) : ctx.fillRect(boxX, y-h/2, tw+padX*2, h);
+      ctx.fill();
+      ctx.restore();
       ctx.fillStyle='#1a4a8a';
       ctx.textBaseline='middle';
-      ctx.fillText(text, x, y-2);
+      ctx.fillText(text, x, y);
     }
-    axisLabel('← Baja madurez', pad+65, H/2+22, 'center');
-    axisLabel('Alta madurez →', W-pad-65, H/2+22, 'center');
-    axisLabel('Bajo impacto', W/2, H-pad-14, 'right');
-    axisLabel('Alto impacto', W/2, pad+22, 'right');
+    axisLabel('← Baja madurez', pad+68, H/2+26, 'center');
+    axisLabel('Alta madurez →', W-pad-68, H/2+26, 'center');
+    axisLabel('Bajo impacto', W/2, H-pad-16, 'right');
+    axisLabel('Alto impacto', W/2, pad+16, 'right');
 
     BUBBLES.forEach((b,i)=>{
       const bx=pad+(W-pad*2)*b.x;
       const by=H-pad-(H-pad*2)*b.y;
-      const r=b.r+(hoverIdx===i?4:0);
-      const alpha=hoverIdx===null||hoverIdx===i?1:.4;
+      const isSel = selected===i;
+      const r=b.r+(hoverIdx===i?5:0)+(isSel?3:0);
+      const alpha=(hoverIdx===null&&selected===null)||hoverIdx===i||isSel?1:.35;
       ctx.save();ctx.globalAlpha=alpha;
-      // Glow
-      const grd=ctx.createRadialGradient(bx,by,0,bx,by,r*2.2);
-      grd.addColorStop(0,b.color+'50');grd.addColorStop(1,'transparent');
-      ctx.beginPath();ctx.arc(bx,by,r*2.2,0,Math.PI*2);
-      ctx.fillStyle=grd;ctx.fill();
-      // Bubble - SOLID fill for contrast
+
+      // Soft ambient shadow (floating card feel)
+      ctx.save();
+      ctx.shadowColor='rgba(15,23,42,.22)';
+      ctx.shadowBlur=hoverIdx===i||isSel?20:12;
+      ctx.shadowOffsetY=hoverIdx===i||isSel?7:4;
       ctx.beginPath();ctx.arc(bx,by,r,0,Math.PI*2);
-      ctx.fillStyle=b.color;ctx.strokeStyle='#ffffff';ctx.lineWidth=2;
-      ctx.fill();ctx.stroke();
+      ctx.fillStyle=b.color;ctx.fill();
+      ctx.restore();
+
+      // Glow halo
+      const grd=ctx.createRadialGradient(bx,by,r*0.5,bx,by,r*2);
+      grd.addColorStop(0,b.color+'35');grd.addColorStop(1,'transparent');
+      ctx.beginPath();ctx.arc(bx,by,r*2,0,Math.PI*2);
+      ctx.fillStyle=grd;ctx.fill();
+
+      // Bubble body with subtle gradient sheen
+      const bodyGrad=ctx.createRadialGradient(bx-r*0.3,by-r*0.35,r*0.1,bx,by,r*1.05);
+      bodyGrad.addColorStop(0, lighten(b.color,.18));
+      bodyGrad.addColorStop(1, b.color);
+      ctx.beginPath();ctx.arc(bx,by,r,0,Math.PI*2);
+      ctx.fillStyle=bodyGrad;ctx.fill();
+      ctx.strokeStyle='#ffffff';ctx.lineWidth=isSel?3.5:2.5;ctx.stroke();
+
       // White text label INSIDE bubble
-      ctx.font=`bold ${hoverIdx===i?12:11}px Segoe UI`;
+      ctx.font=`700 ${hoverIdx===i||isSel?12:11}px Segoe UI`;
       ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.textBaseline='middle';
       const lines=b.label.split('\n');
       lines.forEach((l,li)=>ctx.fillText(l,bx,by+(li-(lines.length-1)/2)*13));
@@ -860,22 +1060,84 @@ function initRadar(){
 
   draw();
 
-  canvas.addEventListener('mousemove',e=>{
-    const rect=canvas.getBoundingClientRect();
-    const mx=e.clientX-rect.left,my=e.clientY-rect.top;
-    const pad=40;
+  function getBubbleAt(mx,my){
+    const pad=44;
     let found=null;
     BUBBLES.forEach((b,i)=>{
       const bx=pad+(canvas.width-pad*2)*b.x;
       const by=canvas.height-pad-(canvas.height-pad*2)*b.y;
       if(Math.hypot(bx-mx,by-my)<b.r+8)found=i;
     });
+    return found;
+  }
+
+  canvas.addEventListener('mousemove',e=>{
+    const rect=canvas.getBoundingClientRect();
+    const mx=e.clientX-rect.left,my=e.clientY-rect.top;
+    const found=getBubbleAt(mx,my);
     hover=found;canvas.style.cursor=found!==null?'pointer':'default';
     draw(hover);
     document.querySelectorAll('.legend-item').forEach((l,i)=>{
       l.classList.toggle('active-legend',i===hover);
     });
   });
+
+  canvas.addEventListener('click',e=>{
+    const rect=canvas.getBoundingClientRect();
+    const mx=e.clientX-rect.left,my=e.clientY-rect.top;
+    const found=getBubbleAt(mx,my);
+    selected = selected===found ? null : found;
+    draw(hover);
+    renderRadarPanel(selected!==null?BUBBLES[selected]:null);
+  });
+
+  window.DS_selectBubble = function(i){
+    selected = selected===i ? null : i;
+    draw(hover);
+    renderRadarPanel(selected!==null?BUBBLES[selected]:null);
+  };
+}
+
+// ── Renderiza el panel de detalle de una oportunidad IA del Radar ──
+function renderRadarPanel(b){
+  const panel = document.getElementById('radar-detail-panel');
+  if(!panel) return;
+  if(!b){
+    panel.innerHTML = `<div style="color:#94a3b8;font-size:11px;line-height:1.6">
+      <div style="font-size:22px;margin-bottom:6px;opacity:.5">🎯</div>
+      Clic en una burbuja<br>para ver su detalle
+    </div>`;
+    panel.style.display='flex';panel.style.alignItems='center';panel.style.justifyContent='center';panel.style.textAlign='center';
+    return;
+  }
+  panel.style.display='block';panel.style.textAlign='left';
+  panel.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <div style="width:34px;height:34px;border-radius:10px;background:${b.color};flex-shrink:0;box-shadow:0 4px 10px ${b.color}40"></div>
+      <div style="font-size:13px;font-weight:800;color:#1a2535;line-height:1.25">${b.label.replace('\n',' ')}</div>
+    </div>
+    <div style="font-size:11px;color:#4a5568;line-height:1.55;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #f1f5f9">${b.full}</div>
+    <div style="margin-bottom:10px">
+      <div style="font-size:9px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">📦 Dataset</div>
+      <div style="font-size:11px;font-weight:600;color:#1a4a8a">${b.dataset}</div>
+    </div>
+    <div style="margin-bottom:10px">
+      <div style="font-size:9px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px">🏭 Sectores</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">${b.sectores.map(s=>`<span style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:7px;background:#f1f5f9;color:#475569">${s}</span>`).join('')}</div>
+    </div>
+    <div style="margin-bottom:10px">
+      <div style="font-size:9px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px">💡 Beneficios</div>
+      ${b.beneficios.map(x=>`<div style="font-size:10.5px;color:#374151;line-height:1.5;margin-bottom:3px;padding-left:12px;position:relative"><span style="position:absolute;left:0;color:${b.color}">•</span>${x}</div>`).join('')}
+    </div>
+    <div style="margin-bottom:10px;padding:9px 11px;background:rgba(26,74,138,.05);border-radius:8px">
+      <div style="font-size:9px;font-weight:700;color:#1a4a8a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">🤖 Técnica IA</div>
+      <div style="font-size:10.5px;color:#374151;line-height:1.4">${b.tecnica}</div>
+    </div>
+    <div style="padding:9px 11px;background:${b.color}10;border-left:3px solid ${b.color};border-radius:0 8px 8px 0">
+      <div style="font-size:9px;font-weight:700;color:${b.color};text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">⏱ Horizonte</div>
+      <div style="font-size:10.5px;color:#374151;line-height:1.4">${b.horizonte}</div>
+    </div>
+  `;
 }
 
 window.highlightBubble=function(i){
@@ -1034,13 +1296,13 @@ const STATIC_RESPONSES = {
   
   'startup': `**Oportunidades principales para startups con los datos DGT:**\n\n🚀 **Alto potencial inmediato:**\n• App de seguridad vial con geolocalización de accidentes (demanda activa en datos.gob.es)\n• API de distintivo ambiental para municipios con ZBE\n• Plataforma de predicción de puntos de recarga EV\n\n💡 **Medio plazo (2026-2027):**\n• Smart Mobility con flujos de tráfico en tiempo real\n• Detección de fraude en transferencias vehiculares\n• ITV inteligente con reconocimiento de matrícula\n\nEl **mercado de movilidad sostenible** es el más atractivo: combina parque de vehículos + distintivo ambiental + recarga EV.`,
   
-  'sector': `**Sectores con mayor crecimiento en los próximos 5 años:**\n\n🔴 **Muy alto crecimiento:**\n• **Transporte** → movilidad inteligente, logística autónoma, smart city\n• **Seguridad** → predicción de siniestralidad, ITV inteligente, cámaras\n\n🟠 **Alto crecimiento:**\n• **Energía** → transición EV, puntos de recarga, gestión de flota\n• **Urbanismo** → ZBE dinámicas, planificación territorial basada en datos\n\n🟡 **Crecimiento emergente:**\n• **Empleo** → escasez de conductores profesionales en el horizonte 2027-2030\n\nLa convergencia **Transporte + Energía + Medio Ambiente** es la mayor oportunidad estratégica del periodo 2025-2030.`,
+  'sector': `**Sectores con mayor crecimiento en los próximos 5 años:**\n\n🔴 **Muy alto crecimiento:**\n• **Transporte** → movilidad inteligente, logística autónoma, smart city\n• **Seguridad** → predicción de siniestralidad, ITV inteligente, cámaras\n\n🟠 **Alto crecimiento:**\n• **Energía** → transición EV, puntos de recarga, gestión de flota\n• **Urbanismo** → ZBE dinámicas, planificación territorial basada en datos\n\n🟡 **Crecimiento emergente:**\n• **Empleo** → escasez de conductores profesionales en el horizonte 2027-2030\n\nLa convergencia **Transporte + Energía + Medio Ambiente** es la mayor oportunidad estratégica del periodo 2026-2030.`,
   
   'brecha': `**6 demandas identificadas que aún no están cubiertas:**\n\n🔴 **Urgentes (demanda activa):**\n• 📍 Geolocalización de accidentes → solicitada en datos.gob.es (2025)\n• ⚡ Puntos de recarga eléctrica CSV → demanda desde 2021\n• 🚦 Flujos de tráfico en tiempo real → demanda parcialmente publicada\n\n🟡 **Restricción jurídica:**\n• 🔒 Sanciones y puntos del carnet → requiere anonimización RGPD\n\n⚪ **Demandas europeas:**\n• 🅿️ Aparcamientos seguros red TEN-T (IRU)\n• 📷 ITV y detección de matrículas (AEMA-ITV)\n\nEstas 6 brechas representan la **hoja de ruta prioritaria** para los próximos 2-3 años.`,
   
   'matraba': `**MATRABA y la Inteligencia Artificial — conexión directa:**\n\nMATRABA contiene los registros de **altas, bajas y transferencias** de todos los vehículos en España. Esto habilita múltiples casos de uso con IA:\n\n🔄 **Economía Circular:**\nTrazabilidad completa del ciclo de vida vehicular → optimización del desguace y reciclaje\n\n🔍 **Detección de Fraude:**\nAnomaly Detection con Graph ML para identificar patrones irregulares en transferencias\n\n⚡ **Predicción Energética:**\nCombinado con distintivo ambiental → forecasting de la transición a vehículo eléctrico por provincia\n\n📊 **Planificación Pública:**\nEvolución del parque vehicular para políticas de ZBE, acceso urbano y desgravaciones fiscales\n\nMAMATRABA es el dataset con **mayor potencial técnico** para IA avanzada.`,
   
-  'default': `**Análisis de Demanda Sectorial DGT — Resumen ejecutivo:**\n\n📊 **22 demandas detectadas** en 3 fases metodológicas:\n• Fase I: 9 demandas (análisis IA sobre informes sectoriales)\n• Fase II: 6 demandas (datos.gob.es + Portal Transparencia)\n• Fase III: 7 demandas (asociaciones España y UE)\n\n🎯 **Sectores más impactados:** Seguridad y Transporte (Muy alto)\n\n✅ **4 datasets federados** en datos.gob.es\n\n🚀 **8 oportunidades de IA** identificadas para 2025-2030\n\n🔴 **6 brechas** pendientes de cubrir\n\n¿Quieres profundizar en algún tema concreto? Usa los botones de acceso rápido o escribe tu pregunta.`
+  'default': `**Análisis de Demanda Sectorial DGT — Resumen ejecutivo:**\n\n📊 **22 demandas detectadas** en 3 fases metodológicas:\n• Fase I: 9 demandas (análisis IA sobre informes sectoriales)\n• Fase II: 6 demandas (datos.gob.es + Portal Transparencia)\n• Fase III: 7 demandas (asociaciones España y UE)\n\n🎯 **Sectores más impactados:** Seguridad y Transporte (Muy alto)\n\n✅ **4 datasets federados** en datos.gob.es\n\n🚀 **8 oportunidades de IA** identificadas para 2026-2030\n\n🔴 **6 brechas** pendientes de cubrir\n\n¿Quieres profundizar en algún tema concreto? Usa los botones de acceso rápido o escribe tu pregunta.`
 };
 
 function getStaticResponse(userMsg) {
